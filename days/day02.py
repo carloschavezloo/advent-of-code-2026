@@ -35,7 +35,8 @@ def part2(instructions: str) -> int:
     step_sum = 0
     p = "r"
     for c in "rvbgyo":
-        for _ in range(counts[c]):
+        if counts[c] > 0:
+            step_sum += 6 * (counts[c] - 1)
             # print(f"p: {p}, c: {c}, d: {distance(p, c)}")
             step_sum += distance(p, c)
             p = c
